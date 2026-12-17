@@ -1,0 +1,54 @@
+{
+  "manifest_version": 3,
+  "name": "Flexit",
+  "version": "0.1.0",
+  "description": "Disappear and reappear in Google Meet using hand gestures.",
+  "permissions": ["storage"],
+  "icons": {
+    "16": "icons/icon-16.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "background": {
+    "service_worker": "src/background.js"
+  },
+  "action": {
+    "default_title": "Flexit",
+    "default_popup": "src/popup.html"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self';"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://meet.google.com/*"],
+      "js": ["src/content_isolated.js"],
+      "run_at": "document_start",
+      "world": "ISOLATED"
+    },
+    {
+      "matches": ["https://meet.google.com/*"],
+      "js": [
+        "vendor/mediapipe/wasm/vision_wasm_internal.js",
+        "vendor/mediapipe/vision_bundle.js",
+        "src/settings.js",
+        "src/gestures.js",
+        "src/effects.js",
+        "src/mediapipe_loader.js",
+        "src/content_main.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "vendor/mediapipe/wasm/vision_wasm_internal.wasm",
+        "models/hand_landmarker.task",
+        "models/selfie_segmenter.tflite"
+      ],
+      "matches": ["https://meet.google.com/*"]
+    }
+  ]
+}

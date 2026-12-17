@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Flexit Guide</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b1120;
+      --surface: #131c31;
+      --border: rgba(148, 163, 184, 0.25);
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --accent: #38bdf8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px 16px 48px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, sans-serif;
+      line-height: 1.55;
+    }
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    h1 { margin: 0; font-size: 28px; }
+    h2 { margin-top: 28px; margin-bottom: 12px; font-size: 20px; }
+    h3 { margin: 0 0 6px; font-size: 16px; }
+    .btn {
+      display: inline-block;
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 9px 14px;
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+    }
+    .preview {
+      position: relative;
+      height: 74px;
+      border-radius: 8px;
+      background: #090d16;
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      margin-bottom: 10px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+    }
+    .preview-badge {
+      position: relative;
+      z-index: 2;
+    }
+    .fx-smoke::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle, rgba(148,163,184,0.35), rgba(15,23,42,0.95));
+      animation: fxPulse 2.8s ease-in-out infinite;
+    }
+    .fx-dust::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: repeating-radial-gradient(circle at 30% 50%, rgba(214,193,163,0.4) 0 2px, transparent 2px 8px);
+      animation: fxDrift 2.6s linear infinite;
+    }
+    .fx-glitch::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(0,245,255,0.22), transparent 40%, rgba(255,40,190,0.22));
+      animation: fxGlitch 2.2s steps(4) infinite;
+    }
+    .fx-lightning::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle, rgba(147,197,253,0.55), transparent 70%);
+      opacity: 0.25;
+      animation: fxSoftFlash 3.2s ease-in-out infinite;
+    }
+    .fx-ghost::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle, rgba(103,232,249,0.32), transparent 68%);
+      animation: fxFloat 3s ease-in-out infinite;
+    }
+    .fx-portal::after {
+      content: "";
+      position: absolute;
+      width: 56px;
+      height: 56px;
+      border-radius: 999px;
+      border: 3px solid rgba(139,92,246,0.75);
+      box-shadow: 0 0 14px rgba(56,189,248,0.55);
+      animation: fxSpin 3s linear infinite;
+    }
+    @keyframes fxPulse { 0%,100% { opacity: 0.25; transform: scale(0.95); } 50% { opacity: 0.85; transform: scale(1.08); } }
+    @keyframes fxDrift { 0% { transform: translateX(-8px); opacity: 0.4; } 50% { transform: translateX(8px); opacity: 0.85; } 100% { transform: translateX(-8px); opacity: 0.4; } }
+    @keyframes fxGlitch { 0% { transform: translateX(0); } 25% { transform: translateX(4px); } 50% { transform: translateX(-4px); } 75% { transform: translateX(2px); } 100% { transform: translateX(0); } }
+    @keyframes fxSoftFlash { 0%,100% { opacity: 0.15; } 50% { opacity: 0.65; } }
+    @keyframes fxFloat { 0%,100% { transform: translateY(3px); opacity: 0.35; } 50% { transform: translateY(-4px); opacity: 0.8; } }
+    @keyframes fxSpin { from { transform: rotate(0deg) scale(0.92); } to { transform: rotate(360deg) scale(1.05); } }
+
+    @media (prefers-reduced-motion: reduce) {
+      .fx-smoke::after,
+      .fx-dust::after,
+      .fx-glitch::after,
+      .fx-lightning::after,
+      .fx-ghost::after,
+      .fx-portal::after {
+        animation: none !important;
+        opacity: 0.45;
+      }
+    }
+
+    ol, ul { padding-left: 20px; margin: 8px 0; }
+    kbd {
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 1px 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+    }
+    .meta { color: var(--muted); font-size: 13px; margin: 4px 0; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div>
+        <h1>Flexit Gesture Guide</h1>
+        <p class="meta">Disappear and reappear in Google Meet using local, private hand gestures.</p>
+      </div>
+      <button type="button" id="openStudioBtn" class="btn">Open Test Studio</button>
+    </header>
+
+    <section class="card" aria-labelledby="setupHeading">
+      <h2 id="setupHeading" style="margin-top:0;">Setup Steps</h2>
+      <ol>
+        <li>Open Google Meet (or use the <strong>Test Studio</strong> to practice first).</li>
+        <li>Click <strong>Capture background</strong> and step out of frame during the 3-second countdown.</li>
+        <li>Step back in and hold any enabled gesture for <strong>1 second</strong> (or wave side to side) until the progress bar fills.</li>
+        <li>To return, perform the <strong>exact same gesture</strong> you used to vanish, or press <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd> / click <strong>Restore me</strong>.</li>
+      </ol>
+    </section>
+
+    <h2>Gestures &amp; Effects</h2>
+    <div class="grid">
+      <article class="card">
+        <div class="preview fx-smoke" aria-hidden="true"><span class="preview-badge">🙏</span></div>
+        <h3>Namaste</h3>
+        <p><strong>How to do it:</strong> Press both palms together upright in front of the camera for 1 second.</p>
+        <p class="meta"><strong>Exit:</strong> Black smoke engulfs your silhouette.<br><strong>Return:</strong> Smoke gathers and clears to reveal you.</p>
+      </article>
+
+      <article class="card">
+        <div class="preview fx-dust" aria-hidden="true"><span class="preview-badge">🫰</span></div>
+        <h3>Snap Pose</h3>
+        <p><strong>How to do it:</strong> Touch your thumb tip to your middle fingertip with index finger up, ring and little fingers curled.</p>
+        <p class="meta"><strong>Exit:</strong> Body crumbles into drifting dust.<br><strong>Return:</strong> Dust particles coalesce back into you.</p>
+      </article>
+
+      <article class="card">
+        <div class="preview fx-glitch" aria-hidden="true"><span class="preview-badge">✌️</span></div>
+        <h3>Peace Sign</h3>
+        <p><strong>How to do it:</strong> Extend index and middle fingers in a V with ring and little fingers curled.</p>
+        <p class="meta"><strong>Exit:</strong> Glitch scanlines and pixel breakup.<br><strong>Return:</strong> Digital signal reconnects.</p>
+      </article>
+
+      <article class="card">
+        <div class="preview fx-lightning" aria-hidden="true"><span class="preview-badge">✊</span></div>
+        <h3>Fist</h3>
+        <p><strong>How to do it:</strong> Curl all four fingers into a closed fist with your thumb tucked.</p>
+        <p class="meta"><strong>Exit:</strong> Single soft lightning flash.<br><strong>Return:</strong> Soft lightning strike lands to reveal you.</p>
+      </article>
+
+      <article class="card">
+        <div class="preview fx-ghost" aria-hidden="true"><span class="preview-badge">👋</span></div>
+        <h3>Wave</h3>
+        <p><strong>How to do it:</strong> Show an open palm and wave side to side (at least 3 direction changes within ~1.5s).</p>
+        <p class="meta"><strong>Exit:</strong> Fade into a translucent ghost.<br><strong>Return:</strong> Ghost solidifies back into you.</p>
+      </article>
+
+      <article class="card">
+        <div class="preview fx-portal" aria-hidden="true"><span class="preview-badge">👌</span></div>
+        <h3>OK Sign</h3>
+        <p><strong>How to do it:</strong> Touch thumb tip to index fingertip to form a circle, with middle, ring, and little fingers extended.</p>
+        <p class="meta"><strong>Exit:</strong> Sucked into a swirling portal.<br><strong>Return:</strong> Portal opens and spits you back out.</p>
+      </article>
+    </div>
+
+    <div class="grid" style="margin-top:20px;">
+      <section class="card" aria-labelledby="tipsHeading">
+        <h2 id="tipsHeading" style="margin-top:0;">Lighting &amp; Camera Tips</h2>
+        <ul>
+          <li>Face a steady light source so your hand joints are clearly visible.</li>
+          <li>Keep your hand inside the frame and avoid overlapping your face when holding a pose.</li>
+          <li>If you change cameras or resize your video, recapture your background.</li>
+          <li>Use <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd> at any time to immediately restore your camera.</li>
+        </ul>
+      </section>
+
+      <section class="card" aria-labelledby="troubleHeading">
+        <h2 id="troubleHeading" style="margin-top:0;">Troubleshooting</h2>
+        <ul>
+          <li><strong>Gesture won't trigger:</strong> Ensure background is captured, countdown is not active, and hold for a full 1s (then release before re-triggering).</li>
+          <li><strong>Ambiguous pose:</strong> Keep Snap, OK, and Fist distinct—Flexit intentionally ignores ambiguous poses.</li>
+          <li><strong>Stuck vanished:</strong> Remember you must use the <em>same</em> gesture to return, or click <strong>Restore me</strong> (<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd>).</li>
+        </ul>
+      </section>
+    </div>
+  </main>
+  <script src="guide.js"></script>
+</body>
+</html>

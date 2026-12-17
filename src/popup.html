@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Flexit Settings</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --border: rgba(148, 163, 184, 0.28);
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --accent: #38bdf8;
+      --danger: #dc2626;
+      --warn: #d97706;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 12px;
+      width: 360px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 13px;
+      line-height: 1.4;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+    }
+    .switch-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+      margin-bottom: 10px;
+    }
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .row:last-child { margin-bottom: 0; }
+    .gesture-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 0;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+    }
+    .gesture-row:last-child { border-bottom: none; }
+    .gesture-check {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+    select, input[type="color"], button {
+      font: inherit;
+      color: var(--text);
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 4px 8px;
+    }
+    input[type="range"] { width: 140px; }
+    input[type="color"] {
+      padding: 1px 2px;
+      width: 44px;
+      height: 28px;
+      cursor: pointer;
+    }
+    button {
+      cursor: pointer;
+      font-weight: 600;
+      padding: 7px 10px;
+    }
+    button:focus-visible, input:focus-visible, select:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+    .btn-danger {
+      width: 100%;
+      background: var(--danger);
+      border-color: transparent;
+      margin-bottom: 8px;
+    }
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .btn-secondary {
+      background: var(--surface);
+    }
+    .confirm-box {
+      display: none;
+      background: rgba(217, 119, 6, 0.18);
+      border: 1px solid var(--warn);
+      border-radius: 8px;
+      padding: 10px;
+      margin-bottom: 10px;
+    }
+    .confirm-box p { margin: 0 0 8px 0; }
+    .status {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 6px;
+      min-height: 16px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Flexit</h1>
+    <label class="switch-label" for="enabledToggle">
+      <input type="checkbox" id="enabledToggle">
+      <span>Enabled</span>
+    </label>
+  </header>
+
+  <div id="confirmOffBox" class="confirm-box" role="alertdialog" aria-labelledby="confirmOffTitle">
+    <p id="confirmOffTitle">You are currently vanished in Meet. Turning Flexit off will restore your camera.</p>
+    <div class="btn-row">
+      <button type="button" id="cancelOffBtn" class="btn-secondary">Keep hidden</button>
+      <button type="button" id="confirmOffBtn" style="background: var(--danger); border-color: transparent;">Turn off &amp; restore</button>
+    </div>
+  </div>
+
+  <button type="button" id="restoreBtn" class="btn-danger">Restore me in Meet (Alt+Shift+R)</button>
+
+  <section class="card" aria-label="Appearance and timing">
+    <div class="row">
+      <label for="transitionMs">Transition speed (<span id="transitionMsVal">1100</span> ms)</label>
+      <input type="range" id="transitionMs" min="400" max="3000" step="100" value="1100">
+    </div>
+    <div class="row">
+      <label for="smokeColor">Smoke colour</label>
+      <input type="color" id="smokeColor" value="#14141a">
+    </div>
+  </section>
+
+  <section class="card" aria-label="Gestures and effects">
+    <div id="gestureList"></div>
+  </section>
+
+  <section class="card" aria-label="Optional features">
+    <div class="row">
+      <label class="gesture-check" for="autoMuteToggle">
+        <input type="checkbox" id="autoMuteToggle">
+        <span>Auto-mute while vanished</span>
+      </label>
+    </div>
+    <div class="row">
+      <label class="gesture-check" for="soundEffectsToggle">
+        <input type="checkbox" id="soundEffectsToggle">
+        <span>Sound effects</span>
+      </label>
+    </div>
+    <div class="row">
+      <label class="gesture-check" for="leaveAfterExitToggle">
+        <input type="checkbox" id="leaveAfterExitToggle">
+        <span>Leave meeting after exit effect</span>
+      </label>
+    </div>
+    <div class="row">
+      <label class="gesture-check" for="entranceModeToggle">
+        <input type="checkbox" id="entranceModeToggle">
+        <span>Entrance mode (join hidden)</span>
+      </label>
+    </div>
+    <div class="row">
+      <label class="gesture-check" for="showDebugToggle">
+        <input type="checkbox" id="showDebugToggle">
+        <span>Show debug values in Meet HUD</span>
+      </label>
+    </div>
+  </section>
+
+  <div class="btn-row">
+    <button type="button" id="openStudioBtn" class="btn-secondary">Test Studio</button>
+    <button type="button" id="openGuideBtn" class="btn-secondary">Gesture Guide</button>
+  </div>
+
+  <div id="statusMsg" class="status" role="status" aria-live="polite"></div>
+
+  <script src="settings.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
